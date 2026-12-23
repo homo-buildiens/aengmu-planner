@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>앵무 플래너</title>
+<meta name="claude:search" content="무료 윈도우 앱 앵무 플래너의 한국어 다운로드 페이지. 도트 앵무새가 달력 위를 걸어 다니는 첫 화면에서 앱을 내려받고, 기능과 앵무새 종류, 설치할 때 뜨는 윈도우 경고를 넘기는 방법을 읽는다. 노란색 바탕에 픽셀 글꼴을 쓴 랜딩 페이지, 소개 페이지, 설치 안내.">
+<meta name="description" content="앵무새가 돌아다니는 캘린더 + 플래너. 일정, 할 일, 루틴, 메모를 한 창에서 쓰는 무료 윈도우 앱이에요.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Galmuri;src:url(Galmuri11-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Pretendard;src:url(Pretendard-Regular.subset.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Pretendard;src:url(Pretendard-Bold.subset.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--yellow:#ffcb37;--ink:#25160f;--green:#1c6f33;--orange:#f8942a;--paper:#fbf9f4;--sand:#e8dec9;--soft:#5d4c40}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2{font-family:Galmuri,Pretendard,sans-serif;line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,52px)}
+h2{font-size:clamp(26px,3.2vw,38px)}
+h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+p{margin:0;max-width:36em}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #1f5fbf;outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.in{max-width:1200px;margin:auto}
+.lead{margin-top:14px;color:var(--soft)}
+header{background:var(--yellow);padding:14px max(5vw,20px)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.brand img{width:40px;height:40px;image-rendering:pixelated}
+header nav a{display:inline-block;padding:10px 0}
+
+.hero{background:var(--yellow);padding-top:clamp(20px,3vw,44px)}
+.hero .in{display:grid;gap:36px;align-items:center}
+.hero p{margin-top:18px;font-size:18px}
+.get{appearance:none;border:0;cursor:pointer;display:inline-block;margin-top:26px;padding:16px 28px;border-radius:12px;background:var(--green);color:#fff;font:700 19px/1.3 Pretendard,"Malgun Gothic",sans-serif;box-shadow:0 5px 0 #0f4a1f}
+.get:hover{background:#218240}.get:active{transform:translateY(4px);box-shadow:0 1px 0 #0f4a1f}
+.hero .meta{font-size:15px;margin-top:18px}
+.say{font-weight:700;margin-top:12px!important;font-size:16px!important}
+.say:empty{display:none}
+.win{position:relative;border:4px solid var(--ink);border-radius:18px;background:#f4efe6;box-shadow:10px 10px 0 var(--orange)}
+.win>img{border-radius:13px;width:100%;height:auto}
+#bird{position:absolute;left:58%;top:57.9%;width:max(8.4%,46px);padding:0;border:0;background:none;cursor:pointer;transform:translateY(-100%);transition-property:left,top;transition-timing-function:linear;touch-action:manipulation}
+#bird span,#bird img{display:block;width:100%}
+#bird img{image-rendering:pixelated;height:auto}
+#bird .face{transition:none}
+#bird.walk .bob{animation:bob .28s steps(2) infinite}
+#bird.fly .bob{animation:fly .9s ease-in-out}
+#bird.flip .bob{animation:flip .8s ease-in-out}
+#bird.lie .bob{transform:rotate(-100deg);transform-origin:50% 78%}
+#bird.mad .bob{animation:mad .12s steps(2) 8}
+#bird svg{display:none;position:absolute;right:-12%;top:-10%;width:34%}
+#bird.mad svg{display:block}
+@keyframes bob{50%{transform:translateY(-7%)}}
+@keyframes fly{50%{transform:translateY(-70%) rotate(-8deg)}}
+@keyframes flip{50%{transform:translateY(-80%) rotate(-180deg)}100%{transform:rotate(-360deg)}}
+@keyframes mad{50%{transform:translateX(6%)}}
+.tip{margin-top:20px!important;font-size:15px!important;text-align:center;max-width:none}
+
+.poses,.birds{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:20px 16px;text-align:center;font-weight:700}
+.poses{grid-template-columns:repeat(2,minmax(0,1fr))}
+.birds{grid-template-columns:repeat(2,minmax(0,1fr))}
+.poses img,.birds img{width:100%;border-radius:12px;margin-bottom:8px}
+
+.sand{background:var(--sand)}
+.feat{display:grid;gap:56px;margin-top:44px}
+.feat article{display:grid;gap:20px;align-content:start}
+.shot{border:3px solid var(--ink);border-radius:16px;overflow:hidden;aspect-ratio:900/1180;background:#f4efe6}
+.shot img{width:100%}
+.more{margin:52px 0 0;padding:0;list-style:none;display:grid;gap:14px 40px;border-top:3px solid var(--ink);padding-top:28px}
+.more b{display:block}
+
+.shop{background:var(--green);color:#fff}
+.shop .lead{color:#fff}
+
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:36px}
+.steps li>p{color:var(--soft)}
+.ms{margin-top:18px;background:#0b5cad;color:#fff;padding:24px;min-height:250px;display:flex;flex-direction:column;font-size:15px;line-height:1.55;border-radius:4px}
+.ms strong{font-size:22px;font-weight:400;margin-bottom:14px}
+.ms u{align-self:start;margin-top:12px}
+.ms div{margin-top:auto;padding-top:20px;display:flex;gap:10px;justify-content:flex-end}
+.ms i{font-style:normal;border:2px solid #fff;padding:6px 18px}
+.hit{outline:4px solid var(--yellow);outline-offset:4px;border-radius:2px}
+.file{margin-top:18px;background:#fff;border:2px solid var(--sand);border-radius:4px;min-height:250px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;font-size:15px}
+.file img{width:80px;image-rendering:pixelated}
+.cap{font-size:14px;color:var(--soft);margin-top:22px}
+.why{margin-top:36px;padding:24px;background:var(--yellow);border-radius:14px}
+.why p{max-width:46em}
+
+dl{margin:32px 0 0;display:grid;gap:28px 48px}
+dt{font-weight:700;font-size:18px}
+dd{margin:4px 0 0;color:var(--soft);max-width:36em}
+
+.talk{display:grid;gap:44px}
+.line{display:inline-block;margin-top:20px;padding:13px 24px;border:3px solid var(--ink);border-radius:12px;font-weight:700;text-decoration:none}
+.line:hover{background:var(--yellow)}
+.addr{margin-top:12px;font-size:15px}
+[hidden]{display:none!important}
+
+.end{background:var(--yellow);text-align:center;padding-bottom:0;overflow:hidden}
+.end p{margin-inline:auto}
+.perch{margin:44px calc(-1*max(5vw,20px)) 0;border-bottom:12px solid #6b4f3c;box-shadow:0 10px 0 #523a2b}
+.perch img{width:132px;height:auto;margin:auto;image-rendering:pixelated;position:relative;bottom:-10px}
+footer{background:var(--ink);color:#f3e9dc;padding:44px max(5vw,20px) 36px;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+
+@media(min-width:640px){.poses{grid-template-columns:repeat(4,minmax(0,1fr))}.birds{grid-template-columns:repeat(5,minmax(0,1fr))}.feat{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.more,dl,.talk:not(:has([hidden])){grid-template-columns:1fr 1fr}}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.steps li{display:flex;flex-direction:column}.steps li>:last-child{margin-top:auto}.steps li>p{padding-bottom:18px}}
+@media(min-width:960px){.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}.feat{gap:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#bird,#bird *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="brand" href="#top"><img src="icon.png" alt="">앵무 플래너</a>
+  <nav><a href="#install">설치 방법</a></nav>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="in">
+  <div>
+    <h1>앵무새가 돌아다니는 캘린더 + 플래너</h1>
+    <p>달력을 보고 있으면 도트 앵무새가 내려와 칸 위를 걸어 다녀요. 일정, 할 일, 루틴, 메모를 한 창에서 쓰는 무료 윈도우 앱이에요.</p>
+    <button class="get" type="button">무료로 다운로드</button>
+    <p class="say" role="status"></p>
+    <p class="meta">윈도우 10, 11용 · 버전 2.16.1 · 약 115MB<br><a href="#install">설치할 때 파란 경고 창이 뜨면 이렇게 하세요</a></p>
+  </div>
+  <div>
+    <div class="win">
+      <img src="calendar.webp" width="1600" height="1458" alt="앵무 플래너의 12월 달력 화면">
+      <button id="bird" type="button" aria-label="앵무새 누르기"><span class="face"><span class="bob"><img src="parrot.png" width="24" height="30" alt=""><svg viewBox="0 0 7 7" fill="#ff4d5e" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h1v3H0V2h2zM4 0h1v2h2v1H4zM0 4h3v3H2V5H0zM4 4h3v1H5v2H4z"/></svg></span></span></button>
+    </div>
+    <p class="tip">앵무새를 눌러 보세요. 빠르게 네 번 누르면 화내요.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>말 대신 몸짓으로 대답해요</h2>
+  <p class="lead">누르면 벌러덩 눕거나 공중제비를 돌아요. 이틀 넘게 안 켜면 삐져 있고, 가끔은 창 옆으로 얼굴만 쏙 내밀어요.</p>
+  <ul class="poses">
+    <li><img src="pose1.webp" alt="">벌러덩</li><li><img src="pose2.webp" alt="">공중제비</li><li><img src="pose3.webp" alt="">화내기</li><li><img src="pose4.webp" alt="">털 부풀리기</li>
+    <li><img src="pose5.webp" alt="">서핑</li><li><img src="pose6.webp" alt="">기지개</li><li><img src="pose7.webp" alt="">한 발 서기</li><li><img src="pose8.webp" alt="">머리 긁기</li>
+  </ul>
+</div></section>
+
+<section class="band sand"><div class="in">
+  <h2>귀엽기만 한 건 아니에요</h2>
+  <div class="feat">
+    <article><div class="shot"><img src="day.webp" loading="lazy" alt="달력에서 23일을 눌러 그날 일정을 연 화면"></div><div><h3>캘린더</h3><p>날짜를 누르면 그날 일정이 뜨고 바로 적을 수 있어요. 여러 칸을 끌면 기간 일정이 돼요. 공휴일과 대체공휴일도 들어 있어요.</p></div></article>
+    <article><div class="shot"><img src="planner.webp" loading="lazy" alt="일정, 할 일, 루틴이 한 화면에 있는 플래너"></div><div><h3>플래너</h3><p>오늘 일정과 할 일을 나란히 봐요. 매일 하는 루틴은 한 달 표로 얼마나 지켰는지 확인해요.</p></div></article>
+    <article><div class="shot"><img src="memo.webp" loading="lazy" alt="노란 스티커 메모 한 장이 있는 메모 화면"></div><div><h3>메모</h3><p>스티커 메모 한 장이에요. 언제 할지 모르는 일은 여기에 적어 두세요. 굵게, 취소선, 글머리표도 돼요.</p></div></article>
+  </div>
+  <ul class="more">
+    <li><b>쓰던 캘린더도 같이 보여요</b>구글, 아웃룩, 애플 캘린더 주소를 넣으면 같은 달력에 나와요. 보기 전용이라 수정은 원래 캘린더에서 해요.</li>
+    <li><b>평소엔 숨겨 둘 수 있어요</b>화면 끝에 넣어 두고 Ctrl+Alt+P로 꺼내요.</li>
+    <li><b>일정은 앵무새가 알려 줘요</b>10분 전과 정각에 알림이 와요.</li>
+    <li><b>화이트와 블랙</b>두 가지 테마 중에 골라 쓸 수 있어요.</li>
+  </ul>
+</div></section>
+
+<section class="band shop"><div class="in">
+  <h2>할 일을 끝내면 해바라기씨를 줘요</h2>
+  <p class="lead">카이큐와 함께 시작하고, 씨앗을 모으면 다른 앵무새 네 종과 소품 11개를 데려올 수 있어요.</p>
+  <ul class="birds">
+    <li><img src="bird1.webp" loading="lazy" alt="">카이큐</li><li><img src="bird2.webp" loading="lazy" alt="">왕관앵무</li><li><img src="bird3.webp" loading="lazy" alt="">모란앵무</li><li><img src="bird4.webp" loading="lazy" alt="">퀘이커</li><li><img src="bird5.webp" loading="lazy" alt="">인디언링넥</li>
+  </ul>
+</div></section>
+
+<section class="band" id="install"><div class="in">
+  <h2>파란 경고 창이 떠도 놀라지 마세요</h2>
+  <p class="lead">설치할 때 ‘Windows의 PC 보호’ 창이 뜰 수 있어요. ‘추가 정보’를 누르고 ‘실행’을 누르면 돼요.</p>
+  <ol class="steps">
+    <li><h3>1. 받은 파일을 열어요</h3><p>브라우저가 파일을 막으면 다운로드 목록에서 ‘유지’를 골라요.</p><div class="file"><img src="icon.png" alt=""><span>AengmuPlanner-Setup-2.16.1.exe</span></div></li>
+    <li><h3>2. ‘추가 정보’를 눌러요</h3><p>처음에는 ‘실행 안 함’ 버튼만 보여요.</p><div class="ms"><strong>Windows의 PC 보호</strong><span>인식할 수 없는 앱의 시작을 차단했습니다.</span><u class="hit">추가 정보</u><div><i>실행 안 함</i></div></div></li>
+    <li><h3>3. ‘실행’을 눌러요</h3><p>새로 생긴 버튼이에요. 이제 설치가 시작돼요.</p><div class="ms"><strong>Windows의 PC 보호</strong><span>앱: AengmuPlanner-Setup-2.16.1.exe<br>게시자: 알 수 없는 게시자</span><div><i class="hit">실행</i><i>실행 안 함</i></div></div></li>
+  </ol>
+  <p class="cap">경고 창은 이해를 돕기 위한 그림이라 실제 화면과 조금 다를 수 있어요.</p>
+  <div class="why"><h3>왜 경고가 뜨나요?</h3><p>혼자 만든 앱이라 유료 서명 인증서가 아직 없어요. 윈도우는 서명이 없는 새 앱을 처음 보면 이 창을 띄워요. 꼭 이 페이지에서 받은 파일만 실행해 주세요.</p></div>
+</div></section>
+
+<section class="band sand"><div class="in">
+  <h2>자주 묻는 질문</h2>
+  <dl>
+    <div><dt>정말 무료인가요?</dt><dd>네. 회원가입도 없어요.</dd></div>
+    <div><dt>내 일정은 어디에 저장되나요?</dt><dd>내 PC에만 저장돼요. PC를 바꿀 때는 설정의 백업에서 파일로 내보내 옮기면 돼요.</dd></div>
+    <div><dt>맥이나 휴대폰에서도 되나요?</dt><dd>지금은 윈도우 PC에서만 돼요.</dd></div>
+    <div><dt>네이버 캘린더 일정도 옮길 수 있나요?</dt><dd>네이버에서 내보낸 .ics 파일을 설정에서 고르면 일정이 들어와요.</dd></div>
+    <div><dt>앵무새가 바탕화면도 돌아다니나요?</dt><dd>아니요, 앱 창 안에서 돌아다녀요. 달력 칸 위를 걷는 모습은 창을 넓게 펼치면 볼 수 있어요.</dd></div>
+    <div><dt>‘실행’ 버튼이 안 보여요</dt><dd>회사 PC이거나 ‘스마트 앱 컨트롤’이 켜져 있으면 설치가 막힐 수 있어요. 보안 설정은 끄지 말고 메일로 알려 주세요.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="feedback"><div class="in talk">
+  <div>
+    <h2>써 보고 한마디 들려주세요</h2>
+    <p class="lead">불편한 점, 고장 난 곳, 데려오고 싶은 앵무새까지 다 좋아요. 앱에서는 설정 맨 아래 ‘의견 보내기’로도 보낼 수 있어요.</p>
+    <a class="line" href="mailto:jlodwads@gmail.com?subject=%EC%95%B5%EB%AC%B4%20%ED%94%8C%EB%9E%98%EB%84%88%20%EC%9D%98%EA%B2%AC">메일로 의견 보내기</a>
+    <p class="addr">메일 창이 안 열리면 jlodwads@gmail.com으로 보내 주세요.</p>
+  </div>
+  <div id="support" hidden>
+    <h2>해바라기씨 한 줌 후원하기</h2>
+    <p class="lead">앱은 후원하지 않아도 전부 무료예요. 마음에 들었다면 다음 앵무새를 만드는 데 힘을 보태 주세요.</p>
+    <a class="line" id="give" href="#support">후원하기</a>
+  </div>
+</div></section>
+
+<section class="band end">
+  <h2>오늘 일정부터 같이 볼까요?</h2>
+  <button class="get" type="button">무료로 다운로드</button>
+  <p class="say" role="status"></p>
+  <div class="perch"><img src="parrot.png" width="24" height="30" alt=""></div>
+</section>
+</main>
+<footer><div class="in"><span>앵무 플래너</span><a href="#feedback">의견 보내기</a></div></footer>
+
+<script>
+{
+  // 공개할 때 설치 파일 주소를 여기에 넣으면 버튼이 작동해요.
+  const DOWNLOAD_URL = '';
+  // 후원 받을 주소. 비어 있으면 후원 칸이 보이지 않아요.
+  const SUPPORT_URL = '';
+  if (SUPPORT_URL) {
+    document.getElementById('give').href = SUPPORT_URL;
+    document.getElementById('support').hidden = false;
+  }
+
+  const phone = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  for (const b of document.querySelectorAll('.get')) {
+    const say = b.nextElementSibling;
+    if (phone) {
+      b.textContent = 'PC에서 받을 주소 복사';
+      say.textContent = '윈도우 PC에서 이 페이지를 열어 받아 주세요.';
+    }
+    b.addEventListener('click', async () => {
+      if (phone) {
+        const url = location.href.split('#')[0];
+        try { await navigator.clipboard.writeText(url); say.textContent = '복사했어요. 나에게 보내 두고 PC에서 열어 주세요.'; }
+        catch { say.textContent = 'PC에서 이 주소를 열어 주세요: ' + url; }
+      } else if (DOWNLOAD_URL) {
+        location.href = DOWNLOAD_URL;
+        say.textContent = '다운로드를 시작했어요. 경고 창이 뜨면 ‘추가 정보 → 실행’을 눌러 주세요.';
+      } else say.textContent = '아직 초안이라 내려받을 수 없어요. 공개할 때 연결돼요.';
+    });
+  }
+
+  const bird = document.getElementById('bird'), face = bird.querySelector('.face');
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const rows = [44.1, 57.9, 71.7, 85.5], wait = ms => new Promise(r => setTimeout(r, ms));
+  let x = 58, row = 1, busy = false, taps = [];
+  const pose = (name, ms) => { bird.className = name; return wait(ms).then(() => { bird.className = ''; }); };
+  const go = (nx, nr, ms) => {
+    face.style.transform = nx < x ? 'scaleX(-1)' : '';
+    bird.style.transitionDuration = ms + 'ms';
+    x = nx; row = nr;
+    bird.style.left = x + '%'; bird.style.top = rows[row] + '%';
+  };
+  const stop = () => {
+    const w = bird.parentElement.clientWidth, h = bird.parentElement.clientHeight, s = getComputedStyle(bird);
+    const l = parseFloat(s.left) / w * 100, t = parseFloat(s.top) / h * 100;
+    bird.style.transitionDuration = '0ms';
+    x = l; bird.style.left = l + '%'; bird.style.top = t + '%';
+  };
+  let run = 0;
+  const live = async () => {
+    const me = ++run;
+    while (me === run) {
+      await wait(900 + Math.random() * 1400); if (me !== run) return;
+      if (Math.random() < .3) {
+        let r; do r = Math.floor(Math.random() * rows.length); while (r === row);
+        go(4 + Math.random() * 78, r, 900); bird.className = 'fly'; await wait(900);
+      } else {
+        const nx = Math.min(84, Math.max(3, x + (Math.random() < .5 ? -1 : 1) * (10 + Math.random() * 22))), ms = Math.abs(nx - x) * 110;
+        go(nx, row, ms); bird.className = 'walk'; await wait(ms);
+      }
+      if (me !== run) return;
+      bird.className = '';
+    }
+  };
+  bird.addEventListener('click', async () => {
+    const now = Date.now(); taps = taps.filter(t => now - t < 2500); taps.push(now);
+    const mad = taps.length >= 4;
+    if (busy && !mad) return;
+    const me = ++run; busy = true;
+    if (!still) stop();
+    if (mad) { taps = []; await pose('mad', 1300); }
+    else if (Math.random() < .5) await pose('flip', 800);
+    else await pose('lie', 1400);
+    if (me !== run) return;
+    busy = false;
+    if (!still) { bird.style.transitionDuration = '200ms'; bird.style.top = rows[row] + '%'; live(); }
+  });
+  if (!still) live();
+}
+</script>
+</body>
+</html>
